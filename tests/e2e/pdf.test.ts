@@ -72,6 +72,15 @@ async function pdfText(res: Response): Promise<string> {
 }
 
 describe('e2e: сервисные эндпоинты', () => {
+  it('GET / отдаёт веб-UI', async () => {
+    const res = await fetch(`${baseUrl}/`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    const body = await res.text();
+    expect(body).toContain('Clean PDF');
+    expect(body).toContain('Скачать PDF');
+  });
+
   it('GET /health', async () => {
     const res = await fetch(`${baseUrl}/health`);
     expect(res.status).toBe(200);

@@ -1,5 +1,6 @@
 import Fastify from 'fastify';
 import rateLimit from '@fastify/rate-limit';
+import { readFileSync } from 'node:fs';
 import { Counter, Histogram, Registry, collectDefaultMetrics } from 'prom-client';
 import { config as defaultConfig, type Config } from './config';
 import { keyHash, makeAuthHook } from './auth';
@@ -86,7 +87,10 @@ export async function buildServer(opts: BuildServerOptions) {
     timeWindow: '1 minute',
     keyGenerator: (req) => req.headers.authorization ?? req.ip,
     allowList: (req) =>
-      req.url.startsWith('/health') || req.url.startsWith('/metrics') || req.url.startsWith('/keys'),
+      req.url === '/' ||
+      req.url.startsWith('/health') ||
+      req.url.startsWith('/metrics') ||
+      req.url.startsWith('/keys'),
     errorResponseBuilder: (_req, context) => ({
       statusCode: 429,
       error: 'Too Many Requests',
@@ -97,6 +101,12 @@ export async function buildServer(opts: BuildServerOptions) {
   const authHook = makeAuthHook(db);
 
   // ---- Служебные роуты ----
+  const uiHtml = readFileSync(new URL('../templates/ui.html', import.meta.url), 'utf-8');
+  app.get('/', async (_req, reply) => {
+    reply.header('Content-Type', 'text/html; charset=utf-8');
+    return uiHtml;
+  });
+
   app.get('/health', async () => ({ status: 'ok' }));
 
   app.get('/metrics', async (_req, reply) => {

@@ -31,6 +31,9 @@ cp .env.example .env   # задайте ADMIN_SECRET
 docker compose up --build -d
 ```
 
+**Веб-UI:** откройте http://localhost:3000/ — форма «URL + API-ключ → скачать PDF»
+(ключ сохраняется в localStorage браузера).
+
 Создать API-ключ:
 
 ```bash

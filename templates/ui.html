@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean PDF</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --fg: #1c1c1c; --muted: #6b7280;
+    --accent: #1a5fb4; --accent-hover: #155099; --border: #d8dce3; --error: #b42318;
+    --ok: #067647;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141517; --card: #1e2023; --fg: #e8e8e8; --muted: #9aa0a8;
+      --accent: #6ea8fe; --accent-hover: #8bb8fe; --border: #35383d; --error: #f97066;
+      --ok: #47cd89;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    padding: 24px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06); padding: 32px; width: 100%; max-width: 560px;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 5px; }
+  input, select {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 7px;
+    background: var(--bg); color: var(--fg); font-size: 14px; font-family: inherit;
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  button {
+    margin-top: 22px; width: 100%; padding: 11px; border: 0; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--accent-hover); }
+  button:disabled { opacity: .55; cursor: default; }
+  .status { margin-top: 16px; font-size: 13.5px; min-height: 20px; }
+  .status.error { color: var(--error); }
+  .status.ok { color: var(--ok); }
+  .status.working { color: var(--muted); }
+  .hint { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+  .hint code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Clean PDF</h1>
+    <p class="sub">Чистый PDF из веб-статьи — с комментариями, без рекламы и меню.</p>
+
+    <form id="form">
+      <label for="key">API-ключ</label>
+      <input id="key" type="password" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" required>
+
+      <label for="url">URL статьи</label>
+      <input id="url" type="url" placeholder="https://habr.com/ru/articles/…" required>
+
+      <div class="row">
+        <div>
+          <label for="format">Формат</label>
+          <select id="format">
+            <option value="A4" selected>A4</option>
+            <option value="Letter">Letter</option>
+          </select>
+        </div>
+        <div>
+          <label for="theme">Тема</label>
+          <select id="theme">
+            <option value="light" selected>Светлая</option>
+            <option value="dark">Тёмная</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="comments">Комментарии</label>
+          <select id="comments">
+            <option value="on" selected>Включать</option>
+            <option value="off">Не включать</option>
+          </select>
+        </div>
+        <div>
+          <label for="comments_limit">Лимит корневых (0 = все)</label>
+          <input id="comments_limit" type="number" min="0" value="50">
+        </div>
+      </div>
+
+      <button id="submit" type="submit">Скачать PDF</button>
+      <div id="status" class="status"></div>
+    </form>
+
+    <div class="hint">
+      Ключ выдаёт администратор сервиса (<code>POST /keys</code> или
+      <code>scripts/create-key.ts</code>). Обработка занимает до 90 секунд —
+      комментарии на некоторых сайтах подгружаются через браузер.
+    </div>
+  </main>
+
+<script>
+const form = document.getElementById('form');
+const statusEl = document.getElementById('status');
+const submitBtn = document.getElementById('submit');
+const keyInput = document.getElementById('key');
+
+keyInput.value = localStorage.getItem('cleanpdf_key') || '';
+
+function setStatus(kind, text) {
+  statusEl.className = 'status ' + kind;
+  statusEl.textContent = text;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const key = keyInput.value.trim();
+  const url = document.getElementById('url').value.trim();
+  localStorage.setItem('cleanpdf_key', key);
+
+  const params = new URLSearchParams({
+    url,
+    format: document.getElementById('format').value,
+    theme: document.getElementById('theme').value,
+    comments: document.getElementById('comments').value,
+    comments_limit: document.getElementById('comments_limit').value || '50',
+  });
+
+  submitBtn.disabled = true;
+  const started = Date.now();
+  const timer = setInterval(() => {
+    setStatus('working', `Обработка… ${Math.round((Date.now() - started) / 1000)} c`);
+  }, 500);
+  setStatus('working', 'Обработка… 0 c');
+
+  try {
+    const res = await fetch('/pdf?' + params.toString(), {
+      headers: { Authorization: 'Bearer ' + key },
+    });
+    if (!res.ok) {
+      let message = 'HTTP ' + res.status;
+      try {
+        const body = await res.json();
+        if (body && body.error) message += ': ' + body.error;
+      } catch (_) {}
+      throw new Error(message);
+    }
+    const blob = await res.blob();
+    const disposition = res.headers.get('content-disposition') || '';
+    const match = disposition.match(/filename="([^"]+)"/);
+    const filename = match ? match[1] : 'article.pdf';
+
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+
+    setStatus('ok', `Готово за ${((Date.now() - started) / 1000).toFixed(1)} c — ${filename} (${(blob.size / 1024).toFixed(0)} КБ)`);
+  } catch (err) {
+    setStatus('error', String(err.message || err));
+  } finally {
+    clearInterval(timer);
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
