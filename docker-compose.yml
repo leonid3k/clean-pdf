@@ -1,0 +1,18 @@
+services:
+  clean-pdf:
+    build: .
+    image: clean-pdf
+    container_name: clean-pdf
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /app/data/clean-pdf.db
+    volumes:
+      - clean-pdf-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  clean-pdf-data:

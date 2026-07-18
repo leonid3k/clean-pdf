@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep Dive Into Fixture Engineering — Fixture Blog</title>
+<meta name="author" content="Fixture Author">
+<meta property="article:published_time" content="2026-07-01T12:00:00Z">
+</head>
+<body>
+<nav class="site-nav"><a href="/">Home</a> | <a href="/about">About</a></nav>
+<article>
+<h1>Deep Dive Into Fixture Engineering</h1>
+<p>Fixture engineering is the quiet craft of making test data that behaves like the real world. This opening paragraph sets the stage with a uniquely identifiable sentence about fixture craft.</p>
+<h2>Why fixtures matter</h2>
+<p>Without fixtures, every test becomes an expedition into somebody else's production incident. Good fixtures freeze a representative slice of reality into a file you can keep forever.</p>
+<p>They also make failures deterministic, which is the entire point of having a test suite in the first place.</p>
+<h2>Anatomy of a good fixture</h2>
+<p>A good fixture is boring, complete, and small. It contains the exact markup the parser expects, nothing more, and it never depends on the network being kind.</p>
+<p><img src="/img.png" alt="fixture diagram"></p>
+<h2>Common mistakes</h2>
+<p>The most common mistake is trimming the fixture so aggressively that the parser under test no longer recognises the structure. The second most common mistake is never updating fixtures after markup changes.</p>
+<h2>Conclusion</h2>
+<p>Treat fixtures as first-class artifacts: version them, review them, and keep them close to the tests that consume them. Future you will be grateful.</p>
+</article>
+<aside class="related-posts"><h3>Related</h3><ul><li><a href="/other">Another post</a></li></ul></aside>
+<div id="comments" class="comments-area">
+  <h2>3 Comments</h2>
+  <ol class="comment-list">
+    <li id="comment-101" class="comment even thread-even depth-1">
+      <article id="div-comment-101" class="comment-body">
+        <footer class="comment-meta">
+          <div class="comment-author vcard"><b class="fn">Root Rachel</b> <span class="says">says:</span></div>
+          <div class="comment-metadata"><a href="#comment-101"><time datetime="2026-07-02T10:00:00+00:00">July 2, 2026 at 10:00 am</time></a></div>
+        </footer>
+        <div class="comment-content"><p>Rachel's root comment about fixtures being boring and complete.</p></div>
+        <div class="reply"><a class="comment-reply-link" href="?replytocom=101#respond">Reply</a></div>
+      </article>
+      <ul class="children">
+        <li id="comment-102" class="comment odd alt depth-2">
+          <article id="div-comment-102" class="comment-body">
+            <footer class="comment-meta">
+              <div class="comment-author vcard"><b class="fn">Nested Nick</b> <span class="says">says:</span></div>
+              <div class="comment-metadata"><a href="#comment-102"><time datetime="2026-07-02T11:00:00+00:00">July 2, 2026 at 11:00 am</time></a></div>
+            </footer>
+            <div class="comment-content"><p>Nick's nested reply agreeing about deterministic failures and pointing to <a href="https://example.com/docs">the docs</a>.</p></div>
+            <div class="reply"><a class="comment-reply-link" href="?replytocom=102#respond">Reply</a></div>
+          </article>
+        </li>
+      </ul>
+    </li>
+    <li id="comment-103" class="comment even thread-odd depth-1">
+      <article id="div-comment-103" class="comment-body">
+        <footer class="comment-meta">
+          <div class="comment-author vcard"><b class="fn">Second Sally</b> <span class="says">says:</span></div>
+          <div class="comment-metadata"><a href="#comment-103"><time datetime="2026-07-03T09:30:00+00:00">July 3, 2026 at 9:30 am</time></a></div>
+        </footer>
+        <div class="comment-content"><p>Sally's second root comment with a hot take about fixture trimming mistakes.</p></div>
+        <div class="reply"><a class="comment-reply-link" href="?replytocom=103#respond">Reply</a></div>
+      </article>
+    </li>
+    <li id="comment-104" class="pingback even depth-1">
+      <article id="div-comment-104" class="comment-body">
+        <div class="comment-content"><p>Pingback: Some other blog linking here</p></div>
+      </article>
+    </li>
+  </ol>
+</div>
+<footer class="site-footer">© 2026 Fixture Blog. Powered by WordPress-ish markup. wp-content/themes/fixture</footer>
+</body>
+</html>

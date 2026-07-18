@@ -1,0 +1,8 @@
+node_modules
+data
+*.db
+.git
+.env
+tests
+*.log
+.DS_Store

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1c;
+    --muted: #666666;
+    --link: #1a5fb4;
+    --border: #d0d0d0;
+    --code-bg: #f5f5f5;
+  }
+  .theme-dark {
+    --bg: #1a1a1a;
+    --fg: #e8e8e8;
+    --muted: #9a9a9a;
+    --link: #8ab4f8;
+    --border: #444444;
+    --code-bg: #2a2a2a;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, 'PT Serif', 'Times New Roman', serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  h1.article-title {
+    font-size: 20pt;
+    line-height: 1.25;
+    text-align: left;
+    hyphens: none;
+    margin: 0 0 0.4em;
+  }
+
+  .article-meta {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9.5pt;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8em;
+    margin-bottom: 1.2em;
+    text-align: left;
+  }
+
+  h2, h3, h4 {
+    line-height: 1.3;
+    text-align: left;
+    hyphens: none;
+    page-break-after: avoid;
+  }
+  h2 { font-size: 15pt; margin: 1.4em 0 0.5em; }
+  h3 { font-size: 12.5pt; margin: 1.2em 0 0.4em; }
+  h4 { font-size: 11.5pt; margin: 1em 0 0.3em; }
+
+  p { margin: 0 0 0.7em; orphans: 3; widows: 3; }
+
+  img { max-width: 100%; height: auto; }
+  figure { margin: 1em 0; text-align: center; }
+  figcaption { font-size: 9.5pt; color: var(--muted); margin-top: 0.3em; }
+
+  pre {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 9pt;
+    background: var(--code-bg);
+    padding: 0.6em 0.8em;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    text-align: left;
+    hyphens: none;
+  }
+  code { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 9.5pt; }
+  p code, li code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+
+  blockquote {
+    margin: 1em 0;
+    padding: 0.2em 1em;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+
+  ul, ol { margin: 0.5em 0 0.8em; padding-left: 1.6em; }
+  li { margin-bottom: 0.25em; }
+
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 10pt; }
+  th, td { border: 1px solid var(--border); padding: 0.3em 0.6em; text-align: left; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.5em 0; }
+
+  /* Оглавление */
+  .toc {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.8em 1.2em;
+    margin: 0 0 1.5em;
+    text-align: left;
+    page-break-inside: avoid;
+  }
+  .toc-title { font-size: 12pt; margin: 0 0 0.4em; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc li { margin-bottom: 0.2em; }
+  .toc .toc-l3 { padding-left: 1.4em; font-size: 10.5pt; }
+
+  /* Комментарии */
+  .comments {
+    page-break-before: always;
+    font-size: 10.5pt;
+    text-align: left;
+  }
+  .comments > h2 { font-size: 15pt; margin: 0 0 0.8em; }
+  .comment { margin-bottom: 1em; }
+  .comment-meta {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt;
+    color: var(--muted);
+    margin-bottom: 0.2em;
+  }
+  .comment-author { font-weight: bold; color: var(--fg); }
+  .comment-score { color: var(--muted); }
+  .comment-body p { margin: 0 0 0.4em; }
+  .comment-children {
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+    margin-top: 0.6em;
+  }
+</style>
+</head>
+<body class="{{themeClass}}">
+  <article>
+    <h1 class="article-title">{{title}}</h1>
+    <div class="article-meta">{{meta}}</div>
+    {{toc}}
+    <div class="article-content">{{content}}</div>
+  </article>
+  {{comments}}
+</body>
+</html>

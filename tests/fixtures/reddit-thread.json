@@ -1,0 +1,116 @@
+[
+  {
+    "kind": "Listing",
+    "data": {
+      "children": [
+        {
+          "kind": "t3",
+          "data": {
+            "title": "Show me your weird terminal setups",
+            "selftext": "Post body",
+            "author": "op_user",
+            "score": 512,
+            "num_comments": 4,
+            "created_utc": 1784300000,
+            "url": "https://example.com/article"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Listing",
+    "data": {
+      "children": [
+        {
+          "kind": "t1",
+          "data": {
+            "author": "alice_dev",
+            "body": "Top level comment one",
+            "body_html": "&lt;div class=\"md\"&gt;&lt;p&gt;Top level comment one&lt;/p&gt;&lt;/div&gt;",
+            "created_utc": 1784300100,
+            "score": 128,
+            "score_hidden": false,
+            "replies": {
+              "kind": "Listing",
+              "data": {
+                "children": [
+                  {
+                    "kind": "t1",
+                    "data": {
+                      "author": "bob_coder",
+                      "body": "Reply to alice with a link",
+                      "body_html": "&lt;div class=\"md\"&gt;&lt;p&gt;Reply to alice with &lt;a href=\"https://example.com/x\"&gt;a link&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;",
+                      "created_utc": 1784300200,
+                      "score": 45,
+                      "score_hidden": false,
+                      "replies": {
+                        "kind": "Listing",
+                        "data": {
+                          "children": [
+                            {
+                              "kind": "t1",
+                              "data": {
+                                "author": "alice_dev",
+                                "body": "Nested reply level two",
+                                "body_html": "&lt;div class=\"md\"&gt;&lt;p&gt;Nested reply level two&lt;/p&gt;&lt;/div&gt;",
+                                "created_utc": 1784300300,
+                                "score": 12,
+                                "score_hidden": false,
+                                "replies": ""
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "kind": "t1",
+                    "data": {
+                      "author": "[deleted]",
+                      "body": "[removed]",
+                      "body_html": "&lt;div class=\"md\"&gt;&lt;p&gt;[removed]&lt;/p&gt;&lt;/div&gt;",
+                      "created_utc": 1784300400,
+                      "score": 3,
+                      "score_hidden": false,
+                      "replies": ""
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "t1",
+          "data": {
+            "author": "downvoted_troll",
+            "body": "Heavily downvoted comment",
+            "body_html": "&lt;div class=\"md\"&gt;&lt;p&gt;Heavily downvoted comment&lt;/p&gt;&lt;/div&gt;",
+            "created_utc": 1784300500,
+            "score": -42,
+            "score_hidden": false,
+            "replies": ""
+          }
+        },
+        {
+          "kind": "t1",
+          "data": {
+            "author": "carol_ops",
+            "body": "Second top level comment",
+            "body_html": "&lt;div class=\"md\"&gt;&lt;p&gt;Second top level comment&lt;/p&gt;&lt;/div&gt;",
+            "created_utc": 1784300600,
+            "score": 64,
+            "score_hidden": true,
+            "replies": ""
+          }
+        },
+        {
+          "kind": "more",
+          "data": { "count": 137, "children": ["abc123"] }
+        }
+      ]
+    }
+  }
+]
